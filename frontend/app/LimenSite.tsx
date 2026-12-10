@@ -30,6 +30,36 @@ type Product = {
 type ContentSection = { heading: string; body: string };
 type Route = "home" | "product" | "product-detail" | "solutions" | "industry-detail" | "resources" | "resource-detail" | "company" | "about" | "team" | "careers" | "pricing" | "contact";
 
+function LimenMarkPaths() {
+  return (
+    <>
+      <path d="M0 0V12.5V61.5V68V74H25V62.0503L12 62V12H62V62H49V74H74V61.5702V12.4392V0H0Z" fill="currentColor" />
+      <path d="M46 62H28V74H46V62Z" fill="#0054D1" />
+    </>
+  );
+}
+
+function LimenMark() {
+  return (
+    <svg viewBox="0 0 74 74" aria-hidden="true" focusable="false">
+      <LimenMarkPaths />
+    </svg>
+  );
+}
+
+function LimenLogo() {
+  return (
+    <svg viewBox="0 0 340 74" aria-hidden="true" focusable="false">
+      <path d="M86.4502 12.4404H93.8602V55.1804H116.12V61.5604H86.4502V12.4404Z" fill="currentColor" />
+      <path d="M145.5 61.5604H138.09V12.4404H145.5V61.5604Z" fill="currentColor" />
+      <path d="M178.801 12.4404L194.441 50.6304H195.021L210.661 12.4404H219.661V61.5604H212.611V26.0104H212.151L197.661 61.4904H191.811L177.321 25.9904H176.861V61.5604H169.811V12.4404H178.811H178.801Z" fill="currentColor" />
+      <path d="M245.2 12.4404H276V18.8204H252.61V33.7904H274.39V40.1504H252.61V55.1904H276.28V61.5704H245.19V12.4504L245.2 12.4404Z" fill="currentColor" />
+      <path d="M339.1 61.5604H332.29L307.32 25.5304H306.86V61.5604H299.45V12.4404H306.31L331.31 48.5204H331.77V12.4404H339.11V61.5604H339.1Z" fill="currentColor" />
+      <LimenMarkPaths />
+    </svg>
+  );
+}
+
 const products: Product[] = [
   {
     key: "view",
@@ -290,8 +320,8 @@ const chartLineData = {
   datasets: [{
     label: "Observed movement",
     data: [12, 16, 15, 23, 21, 31, 37],
-    borderColor: "#5AA2F5",
-    backgroundColor: "rgba(90, 162, 245, .16)",
+    borderColor: "#2E90FA",
+    backgroundColor: "rgba(46, 144, 250, .16)",
     fill: true,
     pointRadius: 0,
     pointHoverRadius: 4,
@@ -302,27 +332,27 @@ const chartLineData = {
 const chartBarData = {
   labels: ["North", "West", "Central", "South", "East"],
   datasets: [
-    { label: "Planned", data: [34, 27, 39, 31, 43], backgroundColor: "#5AA2F5", borderRadius: 3 },
-    { label: "Observed", data: [28, 33, 35, 25, 38], backgroundColor: "rgba(194, 205, 217, .44)", borderRadius: 3 },
+    { label: "Planned", data: [34, 27, 39, 31, 43], backgroundColor: "#2E90FA", borderRadius: 3 },
+    { label: "Observed", data: [28, 33, 35, 25, 38], backgroundColor: "rgba(201, 216, 245, .44)", borderRadius: 3 },
   ],
 };
 
 const chartConnectData = {
   labels: ["ERP", "WMS", "TMS", "API", "EDI"],
-  datasets: [{ label: "Connected events", data: [36, 29, 44, 32, 25], backgroundColor: "#5AA2F5", borderRadius: 3 }],
+  datasets: [{ label: "Connected events", data: [36, 29, 44, 32, 25], backgroundColor: "#2E90FA", borderRadius: 3 }],
 };
 
 const chartForecastData = {
   labels: chartLabels,
   datasets: [
-    { label: "Observed", data: [13, 16, 15, 23, 25, null, null], borderColor: "#5AA2F5", backgroundColor: "rgba(90, 162, 245, .12)", fill: true, pointRadius: 0, tension: .35 },
+    { label: "Observed", data: [13, 16, 15, 23, 25, null, null], borderColor: "#2E90FA", backgroundColor: "rgba(46, 144, 250, .12)", fill: true, pointRadius: 0, tension: .35 },
     { label: "Forecast", data: [null, null, null, 23, 25, 29, 34], borderColor: "#F79009", backgroundColor: "transparent", borderDash: [5, 5], fill: false, pointRadius: 0, tension: .35, spanGaps: true },
   ],
 };
 
 const chartDoughnutData = {
   labels: ["In transit", "At node", "Delivered", "Needs review"],
-  datasets: [{ data: [42, 24, 28, 6], backgroundColor: ["#5AA2F5", "#0066CC", "#9DAAB8", "#F79009"], borderColor: "#1A1D21", borderWidth: 4, hoverOffset: 5 }],
+  datasets: [{ data: [42, 24, 28, 6], backgroundColor: ["#2E90FA", "#0054D1", "#C9D8F5", "#F79009"], borderColor: "#1A1D21", borderWidth: 4, hoverOffset: 5 }],
 };
 
 function chartAxesOptions(duration: number): ChartOptions<"line"> {
@@ -332,11 +362,11 @@ function chartAxesOptions(duration: number): ChartOptions<"line"> {
     animation: { duration },
     plugins: {
       legend: { display: false },
-      tooltip: { backgroundColor: "#101317", titleColor: "#F5F7FA", bodyColor: "#DCE3EA", borderColor: "rgba(245,247,250,.18)", borderWidth: 1, displayColors: false },
+      tooltip: { backgroundColor: "#1A1D21", titleColor: "#FFFFFF", bodyColor: "#C9D8F5", borderColor: "rgba(201,216,245,.18)", borderWidth: 1, displayColors: false },
     },
     scales: {
-      x: { grid: { display: false }, border: { display: false }, ticks: { color: "#AAB4BF", font: { size: 10 } } },
-      y: { beginAtZero: true, grid: { color: "rgba(245,247,250,.1)" }, border: { display: false }, ticks: { color: "#AAB4BF", font: { size: 10 }, maxTicksLimit: 5 } },
+      x: { grid: { display: false }, border: { display: false }, ticks: { color: "#C9D8F5", font: { size: 10 } } },
+      y: { beginAtZero: true, grid: { color: "rgba(201,216,245,.1)" }, border: { display: false }, ticks: { color: "#C9D8F5", font: { size: 10 }, maxTicksLimit: 5 } },
     },
   };
 }
@@ -348,11 +378,11 @@ function barOptions(duration: number): ChartOptions<"bar"> {
     animation: { duration },
     plugins: {
       legend: { display: false },
-      tooltip: { backgroundColor: "#101317", titleColor: "#F5F7FA", bodyColor: "#DCE3EA", borderColor: "rgba(245,247,250,.18)", borderWidth: 1, displayColors: false },
+      tooltip: { backgroundColor: "#1A1D21", titleColor: "#FFFFFF", bodyColor: "#C9D8F5", borderColor: "rgba(201,216,245,.18)", borderWidth: 1, displayColors: false },
     },
     scales: {
-      x: { grid: { display: false }, border: { display: false }, ticks: { color: "#AAB4BF", font: { size: 9 } } },
-      y: { beginAtZero: true, grid: { color: "rgba(245,247,250,.1)" }, border: { display: false }, ticks: { color: "#AAB4BF", font: { size: 10 }, maxTicksLimit: 5 } },
+      x: { grid: { display: false }, border: { display: false }, ticks: { color: "#C9D8F5", font: { size: 9 } } },
+      y: { beginAtZero: true, grid: { color: "rgba(201,216,245,.1)" }, border: { display: false }, ticks: { color: "#C9D8F5", font: { size: 10 }, maxTicksLimit: 5 } },
     },
   };
 }
@@ -378,7 +408,7 @@ function ProductArt({ kind }: { kind: string }) {
         {kind === "insight" || kind === "connect" ? (
           <Bar data={kind === "connect" ? chartConnectData : chartBarData} options={barOptions(animationDuration)} aria-label={kind === "connect" ? "Illustrative connected source activity bar chart" : "Illustrative lane performance bar chart"} />
         ) : kind === "command" ? (
-          <Doughnut data={chartDoughnutData} options={{ responsive: true, maintainAspectRatio: false, cutout: "72%", animation: { duration: animationDuration }, plugins: { legend: { display: false }, tooltip: { backgroundColor: "#101317", titleColor: "#F5F7FA", bodyColor: "#DCE3EA", borderColor: "rgba(245,247,250,.18)", borderWidth: 1 } } }} aria-label="Illustrative network distribution chart" />
+          <Doughnut data={chartDoughnutData} options={{ responsive: true, maintainAspectRatio: false, cutout: "72%", animation: { duration: animationDuration }, plugins: { legend: { display: false }, tooltip: { backgroundColor: "#1A1D21", titleColor: "#FFFFFF", bodyColor: "#C9D8F5", borderColor: "rgba(201,216,245,.18)", borderWidth: 1 } } }} aria-label="Illustrative network distribution chart" />
         ) : (
           <Line data={kind === "predict" ? chartForecastData : chartLineData} options={options} aria-label={kind === "predict" ? "Illustrative forecast line chart" : "Illustrative shipment activity line chart"} />
         )}
@@ -446,7 +476,7 @@ function HomePage({ selectedProduct, setSelectedProduct }: { selectedProduct: nu
       </section>
       <section className="sec ben" id="benefits"><div className="pin"><div className="hd"><span className="eb">[ Outcomes ]</span><h2 className="h2">Make each handoff <span className="hl">visible.</span></h2></div>
         <div className="track-window" id="track-window" role="region" aria-label="Limen operating results">
-          <div className="track" id="track"><div className="unit"><span className="result-monogram">LM</span><span className="eb">NETWORK<br />SIGNAL</span></div>{[["01", "Follow each update back to its source.", "TRACE"], ["02", "Connect existing systems and partner feeds.", "CONNECT"], ["03", "See which shipments a disruption may affect.", "UNDERSTAND"], ["04", "Keep decisions tied to event context.", "RESPOND"]].map((item, index) => <article className="bc" data-result-index={index} key={item[0]}><span className="eb">{item[2]}</span><div><b>{item[0]}</b><p className="p">{item[1]}</p></div></article>)}</div>
+          <div className="track" id="track"><div className="unit"><span className="result-mark"><LimenMark /></span><span className="eb">NETWORK<br />SIGNAL</span></div>{[["01", "Follow each update back to its source.", "TRACE"], ["02", "Connect existing systems and partner feeds.", "CONNECT"], ["03", "See which shipments a disruption may affect.", "UNDERSTAND"], ["04", "Keep decisions tied to event context.", "RESPOND"]].map((item, index) => <article className="bc" data-result-index={index} key={item[0]}><span className="eb">{item[2]}</span><div><b>{item[0]}</b><p className="p">{item[1]}</p></div></article>)}</div>
         </div>
         <div className="benefits-progress" aria-hidden="true"><span>SCROLL TO EXPLORE</span><div><i id="benefits-fill" /></div><span><b id="benefits-current">01</b> — 04</span></div>
       </div></section>
@@ -629,7 +659,7 @@ function ContactPage({ onSubmit, status, message }: { onSubmit: (event: FormEven
 }
 
 function SiteFooter() {
-  return <footer><div className="fg"><div><a className="logo" href="/" style={{ opacity: 1 }}>LIMEN</a><p className="p footer-description">Operational context across the systems behind global movement.</p></div>
+  return <footer><div className="fg"><div><a className="logo" href="/" aria-label="Limen home" style={{ opacity: 1 }}><LimenLogo /></a><p className="p footer-description">Operational context across the systems behind global movement.</p></div>
     <div><span className="eb">Product</span><a href="/product/command">Limen Command</a><a href="/product/view">Limen View</a><a href="/product/insight">Limen Insight</a><a href="/product/predict">Limen Predict</a><a href="/product/connect">Limen Connect</a></div>
     <div><span className="eb">Explore</span><a href="/solutions">Solutions</a><a href="/resources">Resources</a><a href="/pricing">Pricing</a><a href="/company">Company</a><a href="/contact">Contact</a></div>
     <div><span className="eb">Company</span><a href="/company/about">About</a><a href="/company/team">Team</a><a href="/company/careers">Careers</a><a href="/contact">Start a conversation</a></div></div>
@@ -769,7 +799,7 @@ export default function LimenSite({ initialPath = "" }: { initialPath?: string }
 
   return (
     <>
-      <header id="hd"><a className="logo" href="/" aria-label="Limen home">LIMEN</a><nav id="nav" className={navOpen ? "open" : ""} aria-label="Main navigation"><a href="/product" className={productRoute ? "on" : ""}>Product</a><a href="/solutions" className={solutionRoute ? "on" : ""}>Solutions</a><a href="/resources" className={resourceRoute ? "on" : ""}>Resources</a><a href="/pricing" className={route === "pricing" ? "on" : ""}>Pricing</a><a href="/company" className={companyRoute ? "on" : ""}>Company</a><a href="/contact" className={route === "contact" ? "on" : ""}>Contact</a><button className="tg theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle light and dark mode" aria-pressed={theme === "dark"}>{theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button></nav><button className="tg burger" type="button" onClick={() => setNavOpen(!navOpen)} aria-label="Toggle menu" aria-expanded={navOpen}>{navOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button></header>
+      <header id="hd"><a className="logo" href="/" aria-label="Limen home"><LimenLogo /></a><nav id="nav" className={navOpen ? "open" : ""} aria-label="Main navigation"><a href="/product" className={productRoute ? "on" : ""}>Product</a><a href="/solutions" className={solutionRoute ? "on" : ""}>Solutions</a><a href="/resources" className={resourceRoute ? "on" : ""}>Resources</a><a href="/pricing" className={route === "pricing" ? "on" : ""}>Pricing</a><a href="/company" className={companyRoute ? "on" : ""}>Company</a><a href="/contact" className={route === "contact" ? "on" : ""}>Contact</a><button className="tg theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle light and dark mode" aria-pressed={theme === "dark"}>{theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button></nav><button className="tg burger" type="button" onClick={() => setNavOpen(!navOpen)} aria-label="Toggle menu" aria-expanded={navOpen}>{navOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button></header>
       <main id="app" key={`${route}-${routeDetail}`}>
         {route === "home" && <HomePage selectedProduct={selectedProduct} setSelectedProduct={setSelectedProduct} />}
         {route === "product" && <ProductPage />}

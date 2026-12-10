@@ -31,8 +31,10 @@ frontend origin before production use.
 
 ## Brand and experience direction
 
-The visual system uses Limen Dark (`#1A1D21`), Limen Blue (`#0066CC`), and
-Limen Light (`#F5F7FA`). Geist is the primary typeface, with system sans-serif
+The visual system follows the Limen Brand Book palette: Blue (`#0054D1`), Deep
+Blue (`#0139B0`), Light Grey (`#F3F5F7`), White (`#FFFFFF`), and Ink
+(`#1A1D21`). Muted text uses the specified light and dark variants to preserve
+contrast in both themes. Geist is the primary typeface, with system sans-serif
 fallbacks.
 
 The Next.js app serves crawlable path-based pages for the product overview and
@@ -55,5 +57,7 @@ hero loop uses a 10-second cargo-port clip by Cyriac von Czapiewski from Pexels
 (video 15187012, Pexels Free License:
 https://www.pexels.com/video/containers-at-a-port-15187012/); it is muted,
 uses a poster fallback, and is disabled for reduced-motion preferences. The
-Limen wordmark is text-only; custom inline SVG illustrations have been
-replaced while Lucide interface icons remain.
+supplied Limen logo is used in the header, footer, and results graphic;
+its wordmark adapts to the active theme while the threshold bar retains the
+brand blue. Custom inline SVG illustrations have been replaced while Lucide
+interface icons remain.
